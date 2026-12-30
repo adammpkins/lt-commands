@@ -1,0 +1,29 @@
+name: envdiff
+usage: "envdiff <a> <b>"
+about: "Compare two .env files (KEY=value, blank lines and lines starting with # are ignored). For each differing key print '- KEY' if it is only in the first file, '+ KEY' if only in the second, '~ KEY' if the value differs. Sort by key. Ignore spaces around keys and values."
+examples:
+  - args: ["a.env", "b.env"]
+    files:
+      "a.env": "A=1\nB=2\n"
+      "b.env": "B=3\nC=4\n"
+    gives: "- A\n~ B\n+ C"
+  - args: ["x", "y"]
+    files:
+      "x": "# A=1\nK=a=b\n"
+      "y": "K=a=c\n"
+    gives: "~ K"
+  - args: ["x", "y"]
+    files:
+      "x": "K = 1\n"
+      "y": "K=1\n"
+    gives: ""
+  - args: ["x", "y"]
+    files:
+      "x": "E=\n"
+      "y": "\n"
+    gives: "- E"
+  - args: ["x", "y"]
+    files:
+      "x": "Z=1\nA=1\n"
+      "y": ""
+    gives: "- A\n- Z"

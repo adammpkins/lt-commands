@@ -1,0 +1,14 @@
+name: mergeranges
+usage: "mergeranges"
+about: "Each line on stdin is a number like 7 or a range like 3-9. Merge all that overlap or directly follow each other (1-3 and 4-6 become 1-6). Print them sorted by number, one per line; a range of one number is printed as that number."
+examples:
+  - stdin: "1-3\n5-8\n2-4\n"
+    gives: "1-8"
+  - stdin: "10\n9\n1\n"
+    gives: "1\n9-10"
+  - stdin: "1-10\n2-3\n12\n"
+    gives: "1-10\n12"
+  - stdin: "7-7\n"
+    gives: "7"
+  - stdin: "100-200\n20-30\n"
+    gives: "20-30\n100-200"

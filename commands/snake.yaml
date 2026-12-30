@@ -1,0 +1,14 @@
+name: snake
+usage: "snake"
+about: "Turn each name on stdin into snake_case. Words are split at spaces, dashes, underscores, between a small and a capital letter, between letters and digits, and before the last capital of a run that is followed by a small letter (HTTPServer is http_server)."
+examples:
+  - stdin: "HelloWorld\n"
+    gives: "hello_world"
+  - stdin: "HTTPServer\nmyURL\n"
+    gives: "http_server\nmy_url"
+  - stdin: "user-id 2\n"
+    gives: "user_id_2"
+  - stdin: "v2Beta\n__x\n"
+    gives: "v_2_beta\nx"
+  - stdin: "already_ok\nABC\n"
+    gives: "already_ok\nabc"

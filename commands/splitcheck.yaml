@@ -1,0 +1,14 @@
+name: splitcheck
+usage: "splitcheck <amount> <people>"
+about: "Split an amount of money fairly: print one share per person, each with two decimals. The shares must add up to exactly the amount; the first people pay one cent more if needed."
+examples:
+  - args: ["10", "4"]
+    gives: "2.50\n2.50\n2.50\n2.50"
+  - args: ["10", "3"]
+    gives: "3.34\n3.33\n3.33"
+  - args: ["0.05", "3"]
+    gives: "0.02\n0.02\n0.01"
+  - args: ["100.01", "2"]
+    gives: "50.01\n50.00"
+  - args: ["1.15", "1"]
+    gives: "1.15"

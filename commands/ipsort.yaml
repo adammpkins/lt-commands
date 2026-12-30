@@ -1,0 +1,10 @@
+name: ipsort
+usage: "ipsort"
+about: "Sort the IPv4 addresses on stdin by number and remove repeated ones."
+examples:
+  - stdin: "10.0.0.10\n10.0.0.9\n"
+    gives: "10.0.0.9\n10.0.0.10"
+  - stdin: "192.168.1.1\n2.2.2.2\n192.168.1.1\n"
+    gives: "2.2.2.2\n192.168.1.1"
+  - stdin: "1.10.0.1\n1.9.255.255\n\n"
+    gives: "1.9.255.255\n1.10.0.1"

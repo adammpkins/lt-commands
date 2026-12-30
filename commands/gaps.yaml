@@ -1,0 +1,14 @@
+name: gaps
+usage: "gaps"
+about: "Print the whole numbers missing between the smallest and the largest number on stdin (separated by any whitespace), as ranges like 4-6, or 4 for one number, one per line."
+examples:
+  - stdin: "1 2 4\n8\n"
+    gives: "3\n5-7"
+  - stdin: "5 3 5\n"
+    gives: "4"
+  - stdin: "1\n2\n3\n"
+    gives: ""
+  - stdin: "-2 1\n"
+    gives: "-1-0"
+  - stdin: "10 100\n"
+    gives: "11-99"

@@ -1,0 +1,12 @@
+name: photonames
+usage: "photonames"
+about: "Each line on stdin is a file name. For names like IMG_20260102_123456.jpg (there may be more text before the dot, as in IMG_20260102_123456_HDR.JPG) print 'old name -> 2026-01-02 12.34.56.jpg', with the extension in lowercase. If a new name occurs again, add ' (2)', ' (3)' before the extension. Skip all other names."
+examples:
+  - stdin: "IMG_20260102_123456.jpg\nnotes.txt\n"
+    gives: "IMG_20260102_123456.jpg -> 2026-01-02 12.34.56.jpg"
+  - stdin: "IMG_20260102_123456.jpg\nIMG_20260102_123456_HDR.JPG\n"
+    gives: "IMG_20260102_123456.jpg -> 2026-01-02 12.34.56.jpg\nIMG_20260102_123456_HDR.JPG -> 2026-01-02 12.34.56 (2).jpg"
+  - stdin: "IMG_2026_1.jpg\nIMG_20261231_235959.heic\n"
+    gives: "IMG_20261231_235959.heic -> 2026-12-31 23.59.59.heic"
+  - stdin: "IMG_20260102_123456.jpg\nIMG_20260102_123456.png\nIMG_20260102_123456~2.jpg\nIMG_20260102_123456~3.jpg\n"
+    gives: "IMG_20260102_123456.jpg -> 2026-01-02 12.34.56.jpg\nIMG_20260102_123456.png -> 2026-01-02 12.34.56.png\nIMG_20260102_123456~2.jpg -> 2026-01-02 12.34.56 (2).jpg\nIMG_20260102_123456~3.jpg -> 2026-01-02 12.34.56 (3).jpg"

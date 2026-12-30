@@ -1,0 +1,55 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Everything else is changed only by the maintainer. This runs first, so
+      # that no script from a fork does.
+      - name: Only recipes are changed
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          other=$(git diff --name-only --no-renames "$BASE...HEAD" | grep -vE '^commands/[a-z0-9][a-z0-9_-]*\.yaml$' || true)
+          if [ -n "$other" ]; then
+            echo "Please change only files in commands/:"
+            printf '%s\n' "$other" | cat -v
+            exit 1
+          fi
+      - name: Every recipe is fine
+        run: |
+          bash .github/get-lt.sh "$RUNNER_TEMP/lt"
+          "$RUNNER_TEMP/lt/bin/lt" conjure index .
+
+  # After a merge, index.json is written again from the recipes.
+  list:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - run: |
+          bash .github/get-lt.sh "$RUNNER_TEMP/lt"
+          "$RUNNER_TEMP/lt/bin/lt" conjure index .
+          git diff --quiet index.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update index.json" index.json
+          git push

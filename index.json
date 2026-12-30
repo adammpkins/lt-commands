@@ -1,0 +1,52 @@
+[
+  {
+    "name": "envdiff",
+    "usage": "envdiff <a> <b>",
+    "about": "Compare two .env files (KEY=value, blank lines and lines starting with # are ignored). For each differing key print '- KEY' if it is only in the first file, '+ KEY' if only in the second, '~ KEY' if the value differs. Sort by key. Ignore spaces around keys and values."
+  },
+  {
+    "name": "gaps",
+    "usage": "gaps",
+    "about": "Print the whole numbers missing between the smallest and the largest number on stdin (separated by any whitespace), as ranges like 4-6, or 4 for one number, one per line."
+  },
+  {
+    "name": "hours",
+    "usage": "hours",
+    "about": "Add up durations like 7:45 (hours:minutes), one per line on stdin, and print the total as decimal hours, rounded to at most two decimals, halves up, without trailing zeros."
+  },
+  {
+    "name": "ipsort",
+    "usage": "ipsort",
+    "about": "Sort the IPv4 addresses on stdin by number and remove repeated ones."
+  },
+  {
+    "name": "mergeranges",
+    "usage": "mergeranges",
+    "about": "Each line on stdin is a number like 7 or a range like 3-9. Merge all that overlap or directly follow each other (1-3 and 4-6 become 1-6). Print them sorted by number, one per line; a range of one number is printed as that number."
+  },
+  {
+    "name": "photonames",
+    "usage": "photonames",
+    "about": "Each line on stdin is a file name. For names like IMG_20260102_123456.jpg (there may be more text before the dot, as in IMG_20260102_123456_HDR.JPG) print 'old name -> 2026-01-02 12.34.56.jpg', with the extension in lowercase. If a new name occurs again, add ' (2)', ' (3)' before the extension. Skip all other names."
+  },
+  {
+    "name": "snake",
+    "usage": "snake",
+    "about": "Turn each name on stdin into snake_case. Words are split at spaces, dashes, underscores, between a small and a capital letter, between letters and digits, and before the last capital of a run that is followed by a small letter (HTTPServer is http_server)."
+  },
+  {
+    "name": "splitcheck",
+    "usage": "splitcheck <amount> <people>",
+    "about": "Split an amount of money fairly: print one share per person, each with two decimals. The shares must add up to exactly the amount; the first people pay one cent more if needed."
+  },
+  {
+    "name": "timesheet",
+    "usage": "timesheet",
+    "about": "Add up working time per project. Each line on stdin is like '09:00-12:30 project name'. A range that ends earlier than it starts goes past midnight. Print 'project name h:mm' in alphabetical order of the project."
+  },
+  {
+    "name": "workdays",
+    "usage": "workdays <from> <to>",
+    "about": "Count the days from Monday to Friday between two dates like 2026-01-31, both included. Holidays do not matter."
+  }
+]

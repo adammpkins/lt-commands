@@ -1,0 +1,12 @@
+name: timesheet
+usage: "timesheet"
+about: "Add up working time per project. Each line on stdin is like '09:00-12:30 project name'. A range that ends earlier than it starts goes past midnight. Print 'project name h:mm' in alphabetical order of the project."
+examples:
+  - stdin: "09:00-12:30 web\n13:00-14:15 web\n10:00-10:05 api\n"
+    gives: "api 0:05\nweb 4:45"
+  - stdin: "23:30-00:45 night\n"
+    gives: "night 1:15"
+  - stdin: "08:00-20:00 big one\n08:00-20:00 big one\n"
+    gives: "big one 24:00"
+  - stdin: "09:00-09:05 b\n\n09:00-10:00 a\n"
+    gives: "a 1:00\nb 0:05"

@@ -1,0 +1,14 @@
+name: hours
+usage: "hours"
+about: "Add up durations like 7:45 (hours:minutes), one per line on stdin, and print the total as decimal hours, rounded to at most two decimals, halves up, without trailing zeros."
+examples:
+  - stdin: "7:45\n0:30\n"
+    gives: "8.25"
+  - stdin: "0:20\n"
+    gives: "0.33"
+  - stdin: "100:00\n"
+    gives: "100"
+  - stdin: "23:59\n0:01\n\n"
+    gives: "24"
+  - stdin: "0:03\n"
+    gives: "0.05"
