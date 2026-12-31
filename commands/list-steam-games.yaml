@@ -1,0 +1,14 @@
+name: list-steam-games
+usage: list-steam-games
+about: |-
+    list the names of my installed steam games, sorted
+    The output is a list of game names, one per line. The names are sorted alphabetically in ascending order. If no games are found, the output is empty. Duplicate names are not expected but would be listed if present.
+needs:
+    folders:
+        - folder: C:/Program Files (x86)/Steam/steamapps
+          files:
+            - appmanifest_*.acf
+          read: true
+          why: Steam keeps one manifest file per installed game with its name.
+examples:
+    - gives: ""
